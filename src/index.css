@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+* {
+  border-color: theme('colors.base.border');
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #F2A33C0F, transparent),
+    linear-gradient(to right, #ffffff06 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff06 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+
+html.light body {
+  background-color: #F7F6F3;
+  color: #15161A;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, #F2A33C14, transparent),
+    linear-gradient(to right, #00000007 1px, transparent 1px),
+    linear-gradient(to bottom, #00000007 1px, transparent 1px);
+}
+
+html.light .bg-base { background-color: #F7F6F3 !important; }
+html.light .bg-base-panel { background-color: #FFFFFF !important; }
+html.light .bg-base-panelhover { background-color: #F0EEE9 !important; }
+html.light .text-ink { color: #15161A !important; }
+html.light .text-ink-muted { color: #5C5F66 !important; }
+html.light .text-ink-faint { color: #8B8E96 !important; }
+html.light .border-base-border { border-color: #E4E2DC !important; }
+html.light .glass { background: linear-gradient(180deg, #00000006, #00000002); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A2D33; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #3A3E46; }
+
+:focus-visible {
+  outline: 2px solid #F2A33C;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.glass {
+  background: linear-gradient(180deg, #ffffff08, #ffffff02);
+  backdrop-filter: blur(12px);
+}
+
+.numeric {
+  font-family: theme('fontFamily.mono');
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: -0.01em;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
